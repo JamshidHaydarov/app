@@ -1,0 +1,121 @@
+:root {
+  /* === Base palette — refined dark === */
+  --color-bg: #07070d;
+  --color-bg-secondary: #0f0f18;
+  --color-surface: #141420;
+  --color-text: #f2f2f7;
+  --color-hint: #8e8e93;
+  --color-link: #a78bfa;
+  --color-btn: #8b7cf7;
+  --color-btn-text: #ffffff;
+  --color-section: #0f0f18;
+  --color-accent: #a78bfa;
+  --color-danger: #ff6b6b;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-price: #c4b5fd;
+
+  /* === Gradients — muted, elegant === */
+  --gradient-primary: linear-gradient(135deg, #8b7cf7 0%, #a78bfa 100%);
+  --gradient-warm: linear-gradient(135deg, #ff6b6b, #fbbf24);
+  --gradient-success: linear-gradient(135deg, #34d399, #6ee7b7);
+
+  /* === Liquid Glass Materials === */
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-bg-heavy: rgba(255,255,255,0.1);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-border-subtle: rgba(255,255,255,0.05);
+
+  /* === Shadows — soft depth === */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.12);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.18);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.22);
+  --shadow-glow: 0 4px 20px rgba(139,124,247,0.18);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.12);
+
+  /* === Radii — iOS liquid feel === */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 100px;
+
+  /* === Layout === */
+  --nav-height: 56px;
+  --nav-bottom-offset: max(10px, env(safe-area-inset-bottom));
+  --product-panel-height: 68px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 0; height: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: calc(var(--nav-height) + var(--nav-bottom-offset) + 20px);
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--color-link); text-decoration: none; }
+button { font-family: inherit; cursor: pointer; -webkit-appearance: none; }
+img { max-width: 100%; height: auto; }
+input, textarea, select { font-family: inherit; font-size: 16px; -webkit-appearance: none; }
+select option { background: #1a1a2e; color: #f2f2f7; }
+
+/* === Animations — fluid, Apple-like === */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bounceIn {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes cartPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+@keyframes glassSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeInUp 0.35s ease-out; }
+.scale-in { animation: scaleIn 0.3s ease-out; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-bg-secondary) 25%, rgba(255,255,255,0.04) 50%, var(--color-bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
